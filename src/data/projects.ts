@@ -150,6 +150,26 @@ export const projects: Project[] = [
     accent: '#e5252a',
   },
   {
+    id: 'notch-island',
+    title: 'Notch Island',
+    tagline: 'Ask Claude from your MacBook notch, with a screenshot when it matters.',
+    description:
+      'A Dynamic Island-style app for the MacBook notch, written in Rust. Hover the notch, type or dictate a question, and it opens as a real chat in the Claude app, with a screenshot attached when the question is about your screen. A little wheel shows how much Claude usage is left.',
+    highlights: [
+      'Rust straight onto AppKit and ScreenCaptureKit via objc2, no Electron or Swift',
+      'Guesses when a question needs the screen and attaches a screenshot',
+      'Spring animations at 120 Hz, sized to any notched MacBook',
+      'Open source under MIT',
+    ],
+    stack: ['Rust', 'objc2', 'AppKit', 'ScreenCaptureKit', 'Claude Code'],
+    category: 'Tool',
+    tier: 'featured',
+    year: 2026,
+    repo: 'https://github.com/ClaytonHax/notch-island',
+    image: '/shots/notch-island.webp',
+    accent: '#ff7a45',
+  },
+  {
     id: 'gym',
     title: 'Gym Tracker',
     tagline: 'Mobile-first PWA for lifting logs, routines and body composition.',

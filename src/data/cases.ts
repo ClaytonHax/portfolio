@@ -118,6 +118,28 @@ export const cases: Record<string, CaseStudy> = {
     role: 'Design, frontend, Firebase rules',
   },
 
+  'notch-island': {
+    summary:
+      'Notch Island turns the MacBook notch into a way to ask Claude. Hover it, type or dictate, press Enter, and the question opens as a real chat in the Claude app, with a screenshot attached when the question is about what is on screen.',
+    problem:
+      'Asking an AI about something on screen meant opening the app, taking a screenshot, dragging it in and typing. The notch is a dead strip of screen that is always in the same place, so I wanted to use it as the shortest path from "what is this?" to an answer.',
+    built: [
+      'A borderless AppKit panel written in Rust with objc2. It sizes itself to the notch from the screen\'s safe-area insets and springs open at 120 Hz. It polls the mouse instead of taking clicks, so it never blocks the menu bar.',
+      'Hover to open with the cursor already in the box, click to pin it, and Apple dictation from a mic button.',
+      'A quick check of the message ("this", "error", "solve") decides whether to attach the screen. The shot is taken with ScreenCaptureKit, leaving the island itself out of the picture.',
+      'Sending is a small state machine run every frame: open a claude:// deep link, wait for Claude, paste the screenshot, press Enter, then put the clipboard back.',
+      'A usage wheel fed by Claude Code\'s rate-limit events, from a roughly 600-token Haiku request.',
+    ],
+    decision: {
+      title: 'Keep the signature stable or lose the permissions',
+      body:
+        'macOS ties Screen Recording and Accessibility permissions to an app\'s code signature. An ad-hoc signed build gets a new signature every time, so after each rebuild the permission switch still showed as on but no longer applied. The fix was a local self-signed code-signing identity, so every build keeps the same signature. It now ships as a script in the repo for anyone building it themselves.',
+    },
+    result:
+      'Running on my own MacBook and open source under MIT on GitHub.',
+    role: 'Everything: Rust app, macOS integration, design',
+  },
+
   gym: {
     summary: 'A phone-first workout tracker for logging sets quickly, with routines and body-composition charts.',
     built: [
