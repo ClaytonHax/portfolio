@@ -165,6 +165,7 @@ export const projects: Project[] = [
     category: 'Tool',
     tier: 'featured',
     year: 2026,
+    url: 'https://github.com/ClaytonHax/notch-island#install',
     repo: 'https://github.com/ClaytonHax/notch-island',
     image: '/shots/notch-island.webp',
     accent: '#ff7a45',
